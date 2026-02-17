@@ -1,0 +1,90 @@
+--- Display all properties in the databae---
+select * from `workspace`.`default`.`property_24`;
+---2. Show only the CITY, PROVINCE, and PROPERTY_PRICE columns.---
+select CITY, PROVINCE, PROPERTY_PRICE from `workspace`.`default`.`property_24`;
+ ---List all distinct provinces in the table.--
+select distinct PROVINCE from `workspace`.`default`.`property_24`;
+---4. Find all properties located in Gauteng.
+select *
+from `workspace`.`default`.`property_24`
+where PROVINCE = 'Gauteng';
+---5. Show properties priced under R1,500,000.
+select *
+from `workspace`.`default`.`property_24`
+where PROPERTY_PRICE < 1500000;
+---6. List properties with more than 3 bedrooms.
+Select *
+from `workspace`.`default`.`property_24`
+where BEDROOMS > 3;
+
+---7. Find properties with parking for at least 2 cars.
+select *
+
+
+---8. Show properties where the monthly repayment is greater than R25,000.
+Select *
+from `workspace`.`default`.`property_24`
+where Monthly_Repayment > 25000;
+
+---9. Show all properties ordered by property price from highest to lowest.
+Select * 
+from `workspace`.`default`.`property_24`
+order by PROPERTY_PRICE desc;
+
+--10. List properties ordered by floor size from smallest to largest.
+Select *
+from `workspace`.`default`.`property_24`
+order by FLOOR_SIZE asc;
+--11. Show Gauteng properties ordered by monthly repayment.
+Select *
+from `workspace`.`default`.`property_24`
+where PROVINCE = 'Gauteng'
+order by Monthly_Repayment;
+
+--12. Find Western Cape properties priced below R3,000,000.
+Select *
+from `workspace`.`default`.`property_24`
+where PROVINCE = 'Western Cape' and PROPERTY_PRICE < 3000000;
+
+--13. Show KwaZulu-Natal properties with 3 or more bedrooms.
+select *
+from `workspace`.`default`.`property_24`
+where PROVINCE = 'KwaZulu-Natal' and BEDROOMS >= 3;
+--14. Find properties in Limpopo or Free State ordered by property price.
+select *
+from `workspace`.`default`.`property_24`
+where PROVINCE in ('Limpopo', 'Free State')
+order by PROPERTY_PRICE;
+--15. Show the 10 most expensive properties.
+select * 
+from `workspace`.`default`.`property_24`
+order by PROPERTY_PRICE desc
+limit 10;
+--16. Show the 5 cheapest properties.
+select * 
+from `workspace`.`default`.`property_24`
+order by PROPERTY_PRICE asc
+limit 5;
+--17. Show the top 10 properties with the largest floor size.
+select * 
+from `workspace`.`default`.`property_24`
+order by FLOOR_SIZE desc
+limit 10;
+--18. Which province appears to have the highest priced properties?
+select PROVINCE, avg(PROPERTY_PRICE) as Avg_Property_Price
+from `workspace`.`default`.`property_24`
+group by PROVINCE
+order by Avg_Property_Price desc
+limit 1;
+--19. Which cities appear to have the most affordable housing?
+select CITY, avg(PROPERTY_PRICE) as Avg_Property_Price
+from `workspace`.`default`.`property_24`
+group by CITY
+order by Avg_Property_Price asc
+limit 10;
+--20. What minimum income is typically required for properties priced above R4,000,000?
+select avg(Min_Gross_Monthly_Income) as Typical_Min_Income
+from `workspace`.`default`.`property_24`
+where PROPERTY_PRICE > 4000000;
+
+
